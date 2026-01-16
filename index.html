@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 Depict | 2026 Season Calendar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --f1-black: #000000;
+            --f1-dark: #111111;
+            --f1-gray: #222222;
+            --f1-light: #f8f8f8;
+            --f1-white: #ffffff;
+            --f1-accent: #e0e0e0;
+            --f1-border: #333333;
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: var(--f1-black);
+            color: var(--f1-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Splash Screen */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--f1-black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+        
+        .splash-content {
+            text-align: center;
+            animation: fadeInUp 1.5s ease;
+        }
+        
+        .splash-logo {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--f1-white);
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .splash-logo::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--f1-white), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        .splash-tagline {
+            font-size: 1.4rem;
+            color: #aaa;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+        
+        .splash-loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid var(--f1-white);
+            border-radius: 50%;
+            margin: 40px auto 0;
+            animation: spin 1.5s linear infinite;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--f1-black);
+            padding: 30px 0 20px;
+            border-bottom: 1px solid var(--f1-border);
+            position: relative;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            color: var(--f1-white);
+            font-size: 2.5rem;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            color: var(--f1-white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+        }
+        
+        .logo span {
+            color: #aaa;
+            font-weight: 300;
+        }
+        
+        .countdown {
+            background-color: rgba(30, 30, 30, 0.7);
+            padding: 15px 25px;
+            border-radius: 8px;
+            border: 1px solid var(--f1-border);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .countdown h3 {
+            color: var(--f1-white);
+            margin-bottom: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .countdown-timer {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .time-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 5px 10px;
+            border-radius: 5px;
+            min-width: 50px;
+            color: var(--f1-white);
+            border: 1px solid var(--f1-border);
+        }
+        
+        .time-label {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--f1-black);
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--f1-border);
+        }
+        
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--f1-white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            position: relative;
+            letter-spacing: 1px;
+            border: 1px solid transparent;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--f1-border);
+        }
+        
+        .nav-links a i {
+            margin-right: 8px;
+        }
+        
+        /* Main Content */
+        .intro {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            border: 1px solid var(--f1-border);
+        }
+        
+        .intro h2 {
+            color: var(--f1-white);
+            margin-bottom: 15px;
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+        
+        .intro p {
+            color: #aaa;
+            max-width: 800px;
+            margin: 0 auto 15px;
+            line-height: 1.8;
+        }
+        
+        /* Project Info Section */
+        .project-info-section {
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 1px solid var(--f1-border);
+        }
+        
+        .project-info-title {
+            color: var(--f1-white);
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .project-info-title i {
+            color: #aaa;
+        }
+        
+        .project-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .project-info-card {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--f1-border);
+        }
+        
+        .project-info-card h4 {
+            color: var(--f1-white);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .project-info-card h4 i {
+            color: #aaa;
+        }
+        
+        .project-info-card p {
+            color: #aaa;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .contact-details {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border-left: 3px solid #aaa;
+        }
+        
+        .email-link {
+            color: var(--f1-white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .email-link:hover {
+            color: #aaa;
+        }
+        
+        .email-link i {
+            color: #aaa;
+        }
+        
+        /* Testing Section */
+        .testing-section {
+            display: none;
+        }
+        
+        .testing-section.active {
+            display: block;
+        }
+        
+        .testing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .test-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--f1-border);
+            transition: all 0.3s;
+        }
+        
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: #555;
+        }
+        
+        .test-header {
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid var(--f1-border);
+        }
+        
+        .test-dates {
+            color: var(--f1-white);
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .test-name {
+            color: #aaa;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .test-content {
+            padding: 20px;
+        }
+        
+        .test-location {
+            color: var(--f1-white);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+        
+        .test-location i {
+            color: #aaa;
+        }
+        
+        .test-note {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #aaa;
+            border-left: 3px solid #aaa;
+        }
+        
+        /* Calendar Grid */
+        .calendar-section {
+            display: block;
+        }
+        
+        .calendar-section.active {
+            display: block;
+        }
+        
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--f1-white);
+            border: 1px solid var(--f1-border);
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: #555;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .race-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--f1-border);
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .race-card:hover {
+            transform: translateY(-10px);
+            border-color: #555;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .race-flag {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        
+        .race-flag::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.9) 90%);
+        }
+        
+        .race-info {
+            padding: 20px;
+            position: relative;
+        }
+        
+        .race-round {
+            position: absolute;
+            top: -25px;
+            right: 20px;
+            background-color: var(--f1-black);
+            color: var(--f1-white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 1px solid var(--f1-border);
+        }
+        
+        .race-date {
+            color: #aaa;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .race-name {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--f1-white);
+        }
+        
+        .race-location {
+            color: #aaa;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .race-location i {
+            color: #777;
+        }
+        
+        .race-details {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--f1-border);
+            display: none;
+        }
+        
+        .circuit-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .circuit-item {
+            flex: 1;
+            min-width: 120px;
+        }
+        
+        .circuit-label {
+            color: #777;
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .circuit-value {
+            font-weight: 600;
+            color: var(--f1-light);
+        }
+        
+        .sprint-badge {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--f1-white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+            border: 1px solid var(--f1-border);
+            letter-spacing: 1px;
+        }
+        
+        .race-toggle {
+            background-color: transparent;
+            border: 1px solid var(--f1-border);
+            color: var(--f1-white);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border-radius: 5px;
+            width: 100%;
+            letter-spacing: 1px;
+        }
+        
+        .race-toggle:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--f1-black);
+            padding: 40px 0 20px;
+            margin-top: 50px;
+            border-top: 1px solid var(--f1-border);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            color: var(--f1-white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+        }
+        
+        .footer-section p {
+            color: #aaa;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--f1-border);
+            color: #777;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        
+        .brand-name {
+            color: var(--f1-white);
+            font-weight: 600;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .calendar-grid, .testing-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .project-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .splash-logo {
+                font-size: 3.5rem;
+                letter-spacing: 5px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .filters {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .splash-logo {
+                font-size: 2.8rem;
+                letter-spacing: 3px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .calendar-grid, .testing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .countdown-timer {
+                gap: 5px;
+            }
+            
+            .time-value {
+                font-size: 1.4rem;
+                min-width: 40px;
+            }
+            
+            .splash-logo {
+                font-size: 2.2rem;
+                letter-spacing: 2px;
+            }
+            
+            .splash-tagline {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-content">
+            <div class="splash-logo">F1 DEPICT</div>
+            <div class="splash-tagline">2026 Formula 1 Season Calendar</div>
+            <div class="splash-loader"></div>
+        </div>
+    </div>
+    
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-flag-checkered"></i>
+                    <div>
+                        <h1>F1 <span>DEPICT</span></h1>
+                        <p>2026 Season Interactive Calendar</p>
+                    </div>
+                </div>
+                
+                <div class="countdown">
+                    <h3>Season Starts In:</h3>
+                    <div class="countdown-timer">
+                        <div class="time-unit">
+                            <div class="time-value" id="days">00</div>
+                            <div class="time-label">Days</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-value" id="hours">00</div>
+                            <div class="time-label">Hours</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-value" id="minutes">00</div>
+                            <div class="time-label">Minutes</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-value" id="seconds">00</div>
+                            <div class="time-label">Seconds</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-tab="calendar"><i class="fas fa-calendar-alt"></i> Calendar</a></li>
+                <li><a href="#" data-tab="testing"><i class="fas fa-tachometer-alt"></i> Testing</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <!-- Project Info Section -->
+        <section class="project-info-section">
+            <h3 class="project-info-title"><i class="fas fa-info-circle"></i> Project Information</h3>
+            <p style="color: #aaa; margin-bottom: 20px;">This is a project by <span class="brand-name">F1 Depict</span>, showcasing the 2026 Formula 1 World Championship calendar with interactive features and detailed circuit information.</p>
+            
+            <div class="project-info-grid">
+                <div class="project-info-card">
+                    <h4><i class="fas fa-user-circle"></i> Creator Information</h4>
+                    <p><strong>Richard Styles</strong> - Developer & F1 Enthusiast</p>
+                    <div class="contact-details">
+                        <a href="mailto:richard.styles2203@gmail.com" class="email-link">
+                            <i class="fas fa-envelope"></i>
+                            <span>richard.styles2203@gmail.com</span>
+                        </a>
+                    </div>
+                    <p style="margin-top: 15px;">This interactive F1 calendar is created and developed by Richard Styles as a coding project.</p>
+                </div>
+                
+                <div class="project-info-card">
+                    <h4><i class="fas fa-code"></i> Project Details</h4>
+                    <p><strong>Built with:</strong> HTML5, CSS3, JavaScript</p>
+                    <p><strong>Season:</strong> 2026 Formula 1 World Championship</p>
+                    <p><strong>Races:</strong> 24 Grands Prix • 6 Sprint Events</p>
+                    <p><strong>Features:</strong> Interactive calendar, circuit details, testing information, countdown timer</p>
+                </div>
+                
+                <div class="project-info-card">
+                    <h4><i class="fas fa-calendar-check"></i> 2026 Season</h4>
+                    <p><strong>Season Start:</strong> March 6, 2026 (Australian GP)</p>
+                    <p><strong>Season Finale:</strong> December 6, 2026 (Abu Dhabi GP)</p>
+                    <p><strong>Sprint Events:</strong> China, Miami, Canada, Great Britain, Netherlands, Singapore</p>
+                    <p><strong>New Race:</strong> Madrid Grand Prix (replaces Imola)</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Calendar Section -->
+        <section class="calendar-section active" id="calendarSection">
+            <div class="intro">
+                <h2>2026 Formula 1 World Championship Calendar</h2>
+                <p>Explore the complete 2026 F1 season with all 24 Grands Prix. Each race card includes detailed circuit information, dates, and location. Click on any race to expand for more details.</p>
+                <p><strong>Note:</strong> Six Sprint events are scheduled this season — China, Miami, Canada, Great Britain, Netherlands & Singapore.</p>
+            </div>
+            
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All Races</button>
+                <button class="filter-btn" data-filter="sprint">Sprint Events</button>
+                <button class="filter-btn" data-filter="europe">European Races</button>
+                <button class="filter-btn" data-filter="asia">Asian Races</button>
+                <button class="filter-btn" data-filter="americas">Americas Races</button>
+            </div>
+            
+            <div class="calendar-grid" id="calendar">
+                <!-- Race cards will be generated by JavaScript -->
+            </div>
+        </section>
+        
+        <!-- Testing Section -->
+        <section class="testing-section" id="testingSection">
+            <div class="intro">
+                <h2>2025 Formula 1 Pre-Season Testing</h2>
+                <p>Before the 2026 season begins, Formula 1 teams conduct pre-season testing sessions to prepare their cars and drivers. Here are the official test sessions for the 2025 pre-season.</p>
+            </div>
+            
+            <div class="testing-grid" id="testingGrid">
+                <!-- Testing cards will be generated by JavaScript -->
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About F1 Depict</h3>
+                    <p><span class="brand-name">F1 Depict</span> is a project dedicated to creating interactive visualizations and tools for Formula 1 fans.</p>
+                    <p>This 2026 Season Calendar is a coding project designed to showcase F1 data in an engaging and user-friendly interface.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>2026 F1 Season</h3>
+                    <p>24 Races • 6 Sprint Events • 10 Teams</p>
+                    <p>Season begins: March 6, 2026</p>
+                    <p>Season finale: December 6, 2026</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Creator</h3>
+                    <p><strong>Richard Styles</strong></p>
+                    <p>Project Developer & F1 Enthusiast</p>
+                    <p><i class="fas fa-envelope"></i> richard.styles2203@gmail.com</p>
+                    <p style="margin-top: 15px;">Made with precision and passion for Formula 1</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2023 <span class="brand-name">F1 Depict</span> | Created by Richard Styles. This is a fan-made project and is not affiliated with Formula 1.</p>
+                <p>Formula 1, F1, and related trademarks are trademarks of Formula One Licensing BV.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Race data array with all the information from the provided files
+        const races = [
+            {
+                round: 1,
+                dates: "March 6–8",
+                name: "Australian Grand Prix",
+                location: "Melbourne, Australia",
+                circuit: "Albert Park Circuit",
+                circuitDetails: {
+                    debut: "1996 (became Australian GP host)",
+                    length: "~5.278 km (3.28 mi)",
+                    turns: "~14-16",
+                    raceDistance: "~306 km over 58 laps",
+                    characteristics: "Semi-permanent parkland circuit with fast flowing bits and tight technical set-up, relatively flat.",
+                    notableFacts: "Popular season opener; high average speed for a street circuit.",
+                    type: "Street-style circuit"
+                },
+                flagCode: "au",
+                category: "asia-pacific",
+                sprint: false
+            },
+            {
+                round: 2,
+                dates: "March 13–15",
+                name: "Chinese Grand Prix",
+                location: "Shanghai, China",
+                circuit: "Shanghai International Circuit",
+                circuitDetails: {
+                    debut: "2004",
+                    length: "~5.451 km",
+                    turns: "16",
+                    raceDistance: "~305 km over 56 laps",
+                    characteristics: "Big sweeping main straight, signature tight Turn 1. Strategic tyre management essential; overtaking heavy zones.",
+                    notableFacts: "One of the most challenging tracks for tyre management.",
+                    type: "Permanent road course"
+                },
+                flagCode: "cn",
+                category: "asia",
+                sprint: true
+            },
+            {
+                round: 3,
+                dates: "March 27–29",
+                name: "Japanese Grand Prix",
+                location: "Suzuka, Japan",
+                circuit: "Suzuka Circuit",
+                circuitDetails: {
+                    debut: "1987",
+                    length: "~5.807 km (3.608 mi)",
+                    turns: "18",
+                    raceDistance: "~307 km over 53 laps",
+                    characteristics: "Iconic figure-8 layout — unique in F1. One of the most technical and respected circuits in the world — fast, flowing and demanding.",
+                    notableFacts: "Only figure-8 circuit on the F1 calendar.",
+                    type: "Permanent race circuit"
+                },
+                flagCode: "jp",
+                category: "asia",
+                sprint: false
+            },
+            {
+                round: 4,
+                dates: "April 10–12",
+                name: "Bahrain Grand Prix",
+                location: "Sakhir, Bahrain",
+                circuit: "Bahrain International Circuit",
+                circuitDetails: {
+                    debut: "2004",
+                    length: "~5.412 km",
+                    turns: "15",
+                    raceDistance: "~308 km over 57 laps",
+                    characteristics: "Desert circuit with smooth paved run-offs. Night race under floodlights; sand can complicate grip.",
+                    notableFacts: "First Middle Eastern country to host an F1 Grand Prix.",
+                    type: "Desert circuit"
+                },
+                flagCode: "bh",
+                category: "middle-east",
+                sprint: false
+            },
+            {
+                round: 5,
+                dates: "April 17–19",
+                name: "Saudi Arabian Grand Prix",
+                location: "Jeddah, Saudi Arabia",
+                circuit: "Jeddah Corniche Circuit",
+                circuitDetails: {
+                    debut: "2021",
+                    length: "~6.175 km (3.836 mi)",
+                    turns: "27",
+                    raceDistance: "~308 km over 50 laps",
+                    characteristics: "Street circuit — among F1's longest. High average speeds with fast, narrow walls.",
+                    notableFacts: "Fastest street circuit on the F1 calendar.",
+                    type: "Street circuit"
+                },
+                flagCode: "sa",
+                category: "middle-east",
+                sprint: false
+            },
+            {
+                round: 6,
+                dates: "May 1–3",
+                name: "Miami Grand Prix",
+                location: "Miami, USA",
+                circuit: "Miami International Autodrome",
+                circuitDetails: {
+                    debut: "2022",
+                    length: "~5.41 km",
+                    turns: "19",
+                    raceDistance: "~308 km over 57 laps",
+                    characteristics: "Street circuit around Hard Rock Stadium. Mix of fast sectors and slower corners.",
+                    notableFacts: "Features a fake marina with superyachts.",
+                    type: "Street circuit"
+                },
+                flagCode: "us",
+                category: "americas",
+                sprint: true
+            },
+            {
+                round: 7,
+                dates: "May 22–24",
+                name: "Canadian Grand Prix",
+                location: "Montreal, Canada",
+                circuit: "Circuit Gilles Villeneuve",
+                circuitDetails: {
+                    debut: "1978 (as Gilles Villeneuve)",
+                    length: "~4.361 km",
+                    turns: "14",
+                    raceDistance: "~305 km over 70 laps",
+                    characteristics: "Semi-street circuit on Île Notre-Dame. High-speed straights, heavy braking zones.",
+                    notableFacts: "Known as the 'Wall of Champions' for its final corner that has claimed many top drivers.",
+                    type: "Semi-street circuit"
+                },
+                flagCode: "ca",
+                category: "americas",
+                sprint: true
+            },
+            {
+                round: 8,
+                dates: "June 5–7",
+                name: "Monaco Grand Prix",
+                location: "Monte Carlo, Monaco",
+                circuit: "Circuit de Monaco",
+                circuitDetails: {
+                    debut: "1950 (one of the oldest circuits)",
+                    length: "~3.337 km",
+                    turns: "19",
+                    raceDistance: "~260 km over 78 laps",
+                    characteristics: "Narrow street circuit with iconic harbor views. Extremes of precision and low average speed — overtaking is very difficult.",
+                    notableFacts: "Most prestigious race on the F1 calendar.",
+                    type: "Street circuit"
+                },
+                flagCode: "mc",
+                category: "europe",
+                sprint: false
+            },
+            {
+                round: 9,
+                dates: "June 12–14",
+                name: "Spanish Grand Prix",
+                location: "Barcelona-Catalunya, Spain",
+                circuit: "Circuit de Barcelona-Catalunya",
+                circuitDetails: {
+                    debut: "1991",
+                    length: "~4.675 km",
+                    turns: "16",
+                    raceDistance: "~308 km over 66 laps",
+                    characteristics: "Permanent road circuit, technical mix. Often used for pre-season testing (historically).",
+                    notableFacts: "Known for being a good indicator of car performance due to its mix of corners.",
+                    type: "Permanent road circuit"
+                },
+                flagCode: "es",
+                category: "europe",
+                sprint: false
+            },
+            {
+                round: 10,
+                dates: "June 26–28",
+                name: "Austrian Grand Prix",
+                location: "Spielberg, Austria",
+                circuit: "Red Bull Ring",
+                circuitDetails: {
+                    debut: "1970 (original Österreichring); modern layout from early 1990s",
+                    length: "~4.318 km",
+                    turns: "10",
+                    raceDistance: "~306 km over 71 laps",
+                    characteristics: "Permanent circuit with elevation changes and fast laps.",
+                    notableFacts: "Shortest lap time of any circuit on the calendar.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "at",
+                category: "europe",
+                sprint: false
+            },
+            {
+                round: 11,
+                dates: "July 3–5",
+                name: "British Grand Prix",
+                location: "Silverstone, UK",
+                circuit: "Silverstone Circuit",
+                circuitDetails: {
+                    debut: "1950 (first ever World Championship GP)",
+                    length: "~5.891 km",
+                    turns: "18",
+                    raceDistance: "~306 km over 52 laps",
+                    characteristics: "Classic high-speed permanent circuit. Blend of big corners and fast straights; home of many classic battles.",
+                    notableFacts: "Hosted the first ever F1 World Championship race.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "gb",
+                category: "europe",
+                sprint: true
+            },
+            {
+                round: 12,
+                dates: "July 17–19",
+                name: "Belgian Grand Prix",
+                location: "Spa-Francorchamps, Belgium",
+                circuit: "Circuit de Spa-Francorchamps",
+                circuitDetails: {
+                    debut: "1950 (one of the longest circuits in history)",
+                    length: "~7.004 km",
+                    turns: "19",
+                    raceDistance: "~308 km over 44 laps",
+                    characteristics: "Permanent race track through Ardennes hills — known for elevation changes. Signature Turns: Eau Rouge-Raidillon complex.",
+                    notableFacts: "Longest circuit on the F1 calendar.",
+                    type: "Permanent race track"
+                },
+                flagCode: "be",
+                category: "europe",
+                sprint: false
+            },
+            {
+                round: 13,
+                dates: "July 24–26",
+                name: "Hungarian Grand Prix",
+                location: "Budapest, Hungary",
+                circuit: "Hungaroring",
+                circuitDetails: {
+                    debut: "1986",
+                    length: "~4.381 km",
+                    turns: "14",
+                    raceDistance: "~306 km over 70 laps",
+                    characteristics: "Tight, twisty permanent circuit — often likened to 'Monaco without walls.'",
+                    notableFacts: "First F1 race behind the Iron Curtain.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "hu",
+                category: "europe",
+                sprint: false
+            },
+            {
+                round: 14,
+                dates: "August 21–23",
+                name: "Dutch Grand Prix",
+                location: "Zandvoort, Netherlands",
+                circuit: "Circuit Zandvoort",
+                circuitDetails: {
+                    debut: "1952",
+                    length: "~4.259 km",
+                    turns: "14",
+                    raceDistance: "~306 km over 72 laps",
+                    characteristics: "Permanent undulating circuit near dunes; high-speed corners and recent banked turns.",
+                    notableFacts: "Features steep banking in some corners, unique to F1.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "nl",
+                category: "europe",
+                sprint: true
+            },
+            {
+                round: 15,
+                dates: "September 4–6",
+                name: "Italian Grand Prix",
+                location: "Monza, Italy",
+                circuit: "Autodromo Nazionale Monza",
+                circuitDetails: {
+                    debut: "1950",
+                    length: "~5.793 km",
+                    turns: "11",
+                    raceDistance: "~306 km over 53 laps",
+                    characteristics: "'Temple of Speed' — fastest track on the calendar.",
+                    notableFacts: "Highest average speed of any circuit on the calendar.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "it",
+                category: "europe",
+                sprint: false
+            },
+            {
+                round: 16,
+                dates: "September 11–13",
+                name: "Madrid Grand Prix",
+                location: "Madrid, Spain",
+                circuit: "Madrid Street Circuit",
+                circuitDetails: {
+                    debut: "2026",
+                    length: "~5.0 km (approx)",
+                    turns: "TBA",
+                    raceDistance: "TBA",
+                    characteristics: "Part-street layout around IFEMA/exhibition centre — brand new to F1.",
+                    notableFacts: "Replaces Imola on the calendar.",
+                    type: "Street circuit"
+                },
+                flagCode: "es",
+                category: "europe",
+                sprint: false
+            },
+            {
+                round: 17,
+                dates: "September 24–26",
+                name: "Azerbaijan Grand Prix",
+                location: "Baku, Azerbaijan",
+                circuit: "Baku City Circuit",
+                circuitDetails: {
+                    debut: "2016 (as European GP)",
+                    length: "~6.003 km (very long street layout)",
+                    turns: "20",
+                    raceDistance: "~306 km over 51 laps",
+                    characteristics: "Very long straights and tight sections — high top speeds.",
+                    notableFacts: "Race moved to Saturday for 2026 season.",
+                    type: "Street circuit"
+                },
+                flagCode: "az",
+                category: "europe",
+                sprint: false
+            },
+            {
+                round: 18,
+                dates: "October 9–11",
+                name: "Singapore Grand Prix",
+                location: "Singapore",
+                circuit: "Marina Bay Street Circuit",
+                circuitDetails: {
+                    debut: "2008",
+                    length: "~4.927 km",
+                    turns: "23",
+                    raceDistance: "~308 km over 61 laps",
+                    characteristics: "Night street race — high downforce and physical challenge.",
+                    notableFacts: "First night race in F1 history.",
+                    type: "Street circuit"
+                },
+                flagCode: "sg",
+                category: "asia",
+                sprint: true
+            },
+            {
+                round: 19,
+                dates: "October 23–25",
+                name: "United States Grand Prix",
+                location: "Austin, USA",
+                circuit: "Circuit of The Americas (COTA)",
+                circuitDetails: {
+                    debut: "2012",
+                    length: "~5.513 km",
+                    turns: "20",
+                    raceDistance: "~308 km over 56 laps",
+                    characteristics: "Modern permanent circuit with elevation changes and big braking zones.",
+                    notableFacts: "First purpose-built F1 circuit in the United States.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "us",
+                category: "americas",
+                sprint: false
+            },
+            {
+                round: 20,
+                dates: "October 30–Nov 1",
+                name: "Mexico City Grand Prix",
+                location: "Mexico City, Mexico",
+                circuit: "Autódromo Hermanos Rodríguez",
+                circuitDetails: {
+                    debut: "1963",
+                    length: "~4.304 km",
+                    turns: "17",
+                    raceDistance: "~305 km over 71 laps",
+                    characteristics: "High altitude track — air density affects performance.",
+                    notableFacts: "Highest altitude circuit on the F1 calendar.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "mx",
+                category: "americas",
+                sprint: false
+            },
+            {
+                round: 21,
+                dates: "November 6–8",
+                name: "São Paulo Grand Prix",
+                location: "São Paulo, Brazil",
+                circuit: "Autódromo José Carlos Pace (Interlagos)",
+                circuitDetails: {
+                    debut: "1973 (as Brazilian GP)",
+                    length: "~4.309 km",
+                    turns: "15",
+                    raceDistance: "~306 km over 71 laps",
+                    characteristics: "Fast, flowing with elevation changes.",
+                    notableFacts: "Often produces dramatic races due to changeable weather.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "br",
+                category: "americas",
+                sprint: false
+            },
+            {
+                round: 22,
+                dates: "November 19–21",
+                name: "Las Vegas Grand Prix",
+                location: "Las Vegas, USA",
+                circuit: "Las Vegas Street Circuit",
+                circuitDetails: {
+                    debut: "2023",
+                    length: "~6.12 km",
+                    turns: "17",
+                    raceDistance: "~305 km over 50 laps",
+                    characteristics: "Night street circuit — long lap and high speeds.",
+                    notableFacts: "Runs past many famous Las Vegas landmarks.",
+                    type: "Street circuit"
+                },
+                flagCode: "us",
+                category: "americas",
+                sprint: false
+            },
+            {
+                round: 23,
+                dates: "November 27–29",
+                name: "Qatar Grand Prix",
+                location: "Lusail, Qatar",
+                circuit: "Lusail International Circuit",
+                circuitDetails: {
+                    debut: "2021 (recent addition)",
+                    length: "~5.380 km",
+                    turns: "16",
+                    raceDistance: "~308 km over 57 laps",
+                    characteristics: "High-speed permanent circuit with long straights.",
+                    notableFacts: "First Middle Eastern night race.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "qa",
+                category: "middle-east",
+                sprint: false
+            },
+            {
+                round: 24,
+                dates: "December 4–6",
+                name: "Abu Dhabi Grand Prix",
+                location: "Yas Marina, UAE",
+                circuit: "Yas Marina Circuit",
+                circuitDetails: {
+                    debut: "2009",
+                    length: "~5.554 km (current GP layout)",
+                    turns: "16",
+                    raceDistance: "~305 km over 55 laps",
+                    characteristics: "Permanent circuit with mix of slow and medium-speed corners; unique twilight race slot.",
+                    notableFacts: "Season finale with unique sunset-to-night transition.",
+                    type: "Permanent circuit"
+                },
+                flagCode: "ae",
+                category: "middle-east",
+                sprint: false
+            }
+        ];
+
+        // Testing data for 2025 pre-season
+        const testingData = [
+            {
+                dates: "February 21–23",
+                name: "Pre-Season Test 1",
+                location: "Circuit de Barcelona-Catalunya, Spain",
+                note: "First official test session for all teams. Focus on reliability and baseline setup."
+            },
+            {
+                dates: "February 28 – March 2",
+                name: "Pre-Season Test 2",
+                location: "Bahrain International Circuit",
+                note: "Final pre-season test under conditions similar to first race. Teams perform qualifying and race simulations."
+            },
+            {
+                dates: "January 15–18",
+                name: "Private Shakedown",
+                location: "Silverstone Circuit, UK",
+                note: "Private test session for selected teams. Closed to the public and media."
+            }
+        ];
+
+        // Generate race cards
+        function generateRaceCards(filter = "all") {
+            const calendarGrid = document.getElementById("calendar");
+            calendarGrid.innerHTML = "";
+            
+            let filteredRaces = races;
+            
+            if (filter === "sprint") {
+                filteredRaces = races.filter(race => race.sprint);
+            } else if (filter === "europe") {
+                filteredRaces = races.filter(race => race.category === "europe");
+            } else if (filter === "asia") {
+                filteredRaces = races.filter(race => race.category === "asia" || race.category === "asia-pacific");
+            } else if (filter === "americas") {
+                filteredRaces = races.filter(race => race.category === "americas");
+            }
+            
+            filteredRaces.forEach(race => {
+                const raceCard = document.createElement("div");
+                raceCard.className = "race-card";
+                raceCard.dataset.round = race.round;
+                raceCard.dataset.category = race.category;
+                raceCard.dataset.sprint = race.sprint;
+                
+                // Create flag background URL
+                const flagUrl = `https://flagcdn.com/w320/${race.flagCode}.png`;
+                
+                raceCard.innerHTML = `
+                    <div class="race-flag" style="background-image: url('${flagUrl}');"></div>
+                    <div class="race-info">
+                        <div class="race-round">${race.round}</div>
+                        <div class="race-date">${race.dates}</div>
+                        <h3 class="race-name">${race.name}</h3>
+                        <div class="race-location">
+                            <i class="fas fa-map-marker-alt"></i> ${race.location}
+                        </div>
+                        <div class="circuit-info">
+                            <div class="circuit-item">
+                                <div class="circuit-label">Circuit</div>
+                                <div class="circuit-value">${race.circuit}</div>
+                            </div>
+                            <div class="circuit-item">
+                                <div class="circuit-label">Length</div>
+                                <div class="circuit-value">${race.circuitDetails.length}</div>
+                            </div>
+                        </div>
+                        
+                        ${race.sprint ? '<div class="sprint-badge">SPRINT EVENT</div>' : ''}
+                        
+                        <button class="race-toggle">
+                            <i class="fas fa-chevron-down"></i> Show Details
+                        </button>
+                        
+                        <div class="race-details">
+                            <div class="circuit-info">
+                                <div class="circuit-item">
+                                    <div class="circuit-label">Type</div>
+                                    <div class="circuit-value">${race.circuitDetails.type}</div>
+                                </div>
+                                <div class="circuit-item">
+                                    <div class="circuit-label">Turns</div>
+                                    <div class="circuit-value">${race.circuitDetails.turns}</div>
+                                </div>
+                                <div class="circuit-item">
+                                    <div class="circuit-label">F1 Debut</div>
+                                    <div class="circuit-value">${race.circuitDetails.debut}</div>
+                                </div>
+                            </div>
+                            <p><strong>Characteristics:</strong> ${race.circuitDetails.characteristics}</p>
+                            ${race.circuitDetails.notableFacts ? `<p><strong>Notable Fact:</strong> ${race.circuitDetails.notableFacts}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                calendarGrid.appendChild(raceCard);
+            });
+            
+            // Add event listeners to toggle buttons
+            document.querySelectorAll('.race-toggle').forEach(button => {
+                button.addEventListener('click', function() {
+                    const details = this.nextElementSibling;
+                    const icon = this.querySelector('i');
+                    
+                    if (details.style.display === 'block') {
+                        details.style.display = 'none';
+                        this.innerHTML = '<i class="fas fa-chevron-down"></i> Show Details';
+                    } else {
+                        details.style.display = 'block';
+                        this.innerHTML = '<i class="fas fa-chevron-up"></i> Hide Details';
+                    }
+                });
+            });
+        }
+        
+        // Generate testing cards
+        function generateTestingCards() {
+            const testingGrid = document.getElementById("testingGrid");
+            testingGrid.innerHTML = "";
+            
+            testingData.forEach(test => {
+                const testCard = document.createElement("div");
+                testCard.className = "test-card";
+                
+                testCard.innerHTML = `
+                    <div class="test-header">
+                        <div class="test-dates">${test.dates}</div>
+                        <div class="test-name">${test.name}</div>
+                    </div>
+                    <div class="test-content">
+                        <div class="test-location">
+                            <i class="fas fa-map-marker-alt"></i> ${test.location}
+                        </div>
+                        ${test.note ? `<div class="test-note">${test.note}</div>` : ''}
+                    </div>
+                `;
+                
+                testingGrid.appendChild(testCard);
+            });
+        }
+        
+        // Initialize the website
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate initial content
+            generateRaceCards();
+            generateTestingCards();
+            
+            // Hide splash screen after 3 seconds
+            setTimeout(() => {
+                document.getElementById('splashScreen').style.opacity = '0';
+                document.getElementById('splashScreen').style.visibility = 'hidden';
+            }, 3000);
+            
+            // Filter functionality
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Get filter value
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Generate filtered race cards
+                    generateRaceCards(filter);
+                });
+            });
+            
+            // Tab switching functionality
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links
+                    document.querySelectorAll('.nav-links a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Get tab value
+                    const tab = this.getAttribute('data-tab');
+                    
+                    // Hide all sections
+                    document.getElementById('calendarSection').classList.remove('active');
+                    document.getElementById('testingSection').classList.remove('active');
+                    
+                    // Show selected section
+                    document.getElementById(`${tab}Section`).classList.add('active');
+                });
+            });
+            
+            // Countdown timer to first race (March 6, 2026)
+            function updateCountdown() {
+                const firstRaceDate = new Date('March 6, 2026 00:00:00').getTime();
+                const now = new Date().getTime();
+                const timeLeft = firstRaceDate - now;
+                
+                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            // Update countdown every second
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        });
+    </script>
+</body>
+</html>
